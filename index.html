@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agriad — The AI agronomist for every acre</title>
+<meta name="claude:search" content="A concept marketing website for Agriad, a fictional smart-farming platform with an AI agronomist. Visitors scroll through a dark night-field hero, platform features, products, an AI agent chat demo, crop types, agronomists and grower stories. Rich scroll animations, a farm-landing-page or agtech SaaS homepage design." />
+<meta name="description" content="Agriad turns satellites, sensors and your farm data into daily decisions that grow more from every acre." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css?v=28" />
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <svg class="loader__sprout" viewBox="0 0 100 120" fill="none" aria-hidden="true">
+      <path class="lg" d="M24 24 C17 36 14 48 14 60 C14 82 28 102 50 114 C72 102 86 82 86 60 C86 48 83 36 76 24"/>
+      <path class="lg" d="M50 112 V64 C50 44 35 28 12 23"/>
+      <path class="lg" d="M50 64 C50 44 65 28 88 23"/>
+      <path class="lg" d="M50 98 C48 78 36 64 15 58"/>
+      <path class="lg" d="M50 98 C52 78 64 64 85 58"/>
+      <path class="lg" d="M35 25 C39 18 44 13 50 9.5 C56 13 61 18 65 25"/>
+    </svg>
+    <div class="loader__count"><span id="loaderNum">0</span><small>%</small></div>
+  </div>
+</div>
+
+<!-- custom cursor -->
+<div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="progress" id="progress"></div>
+
+<!-- ============ ANNOUNCEMENT + NAV ============ -->
+<div class="announce">
+  <span class="announce__dot"></span>
+  Agriad is now live across 4.2M acres in 31 countries
+  <a href="#stories" class="announce__link">Read the harvest report <span>→</span></a>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Agriad home">
+    <svg viewBox="0 0 100 120" class="brand__mark" fill="none" stroke="#C6F36B" stroke-width="9" stroke-miterlimit="10" aria-hidden="true">
+      <path d="M24 24 C17 36 14 48 14 60 C14 82 28 102 50 114 C72 102 86 82 86 60 C86 48 83 36 76 24"/>
+      <path d="M50 112 V64 C50 44 35 28 12 23"/>
+      <path d="M50 64 C50 44 65 28 88 23"/>
+      <path d="M50 98 C48 78 36 64 15 58"/>
+      <path d="M50 98 C52 78 64 64 85 58"/>
+      <path d="M35 25 C39 18 44 13 50 9.5 C56 13 61 18 65 25"/>
+    </svg>
+    <span>Agriad</span>
+  </a>
+  <nav class="nav__pill" id="navPill">
+    <span class="nav__hover" id="navHover"></span>
+    <a href="#platform">Platform</a>
+    <a href="#products">Products</a>
+    <a href="#agent">Agent</a>
+    <a href="#crops">Crops</a>
+    <a href="#stories">Stories</a>
+  </nav>
+  <div class="nav__actions">
+    <a href="#" class="nav__signin">Sign in</a>
+    <a href="#cta" class="btn btn--light magnetic"><span>Book a field walk</span></a>
+  </div>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#platform">Platform</a><a href="#products">Products</a><a href="#agent">Agent</a><a href="#crops">Crops</a><a href="#stories">Stories</a><a href="#cta">Book a field walk</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__bg">
+    <video class="hero__video" src="assets/video/hero.mp4" poster="assets/img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  </div>
+  <div class="hero__vignette"></div>
+
+  <div class="hero__content">
+    <div class="chip chip--glass hero__chip reveal-up">
+      <span class="pulse"></span> Live · 1,284 fields analysed in the last hour
+    </div>
+    <h1 class="hero__title split-hero">Grow more from<br/>every <em>acre.</em></h1>
+    <p class="hero__sub reveal-up">Agriad's agronomy models and AI agent watch your fields day and night, so you know where to irrigate, treat and harvest before problems show up.</p>
+
+    <form class="hero__form reveal-up" id="heroForm" autocomplete="off">
+      <svg class="hero__pin" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+      <input type="text" id="heroInput" aria-label="Your farm location" />
+      <span class="hero__placeholder" id="heroPh"></span>
+      <button type="submit" class="hero__go magnetic" aria-label="Analyze">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="hero__formbar" id="heroBar"></div>
+    </form>
+    <p class="hero__hint reveal-up" id="heroHint">Get a free satellite field report. Takes 60 seconds.</p>
+
+    <div class="hero__result" id="heroResult">
+      <div class="hr__head"><span class="pulse"></span><span class="mono">FIELD REPORT · <b id="hrLoc">Salinas Valley</b></span></div>
+      <div class="hr__grid">
+        <div><small>NDVI</small><strong>0.72</strong><span class="up">+0.06</span></div>
+        <div><small>Soil moisture</small><strong>23%</strong><span class="down">−6%</span></div>
+        <div><small>Yield outlook</small><strong>+14%</strong><span class="up">vs. county</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__logos">
+    <p class="hero__logos-title reveal-up">Trusted on <b>4.2 million acres</b> by growers, co-ops and food brands</p>
+    <div class="marquee">
+      <div class="marquee__track">
+        <span class="logo l1">Prairie&nbsp;Co‑op</span>
+        <span class="logo l2">northfield<b>grain</b></span>
+        <span class="logo l3">Ridgeline</span>
+        <span class="logo l4">VALLE VERDE</span>
+        <span class="logo l5">Hollow Creek</span>
+        <span class="logo l6">TerraNova<sup>®</sup></span>
+        <span class="logo l7">bluestem</span>
+        <span class="logo l8">Ochoa Ranch</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- ============ CHALLENGE ============ -->
+<section class="challenge" id="challenge">
+  <div class="challenge__text">
+    <p class="eyebrow">The challenge</p>
+    <h2 class="challenge__title scrub-words">Every season, the margin for error gets thinner.</h2>
+    <p class="challenge__body reveal-up">Weather swings harder. Inputs cost more. Water is rationed. A farmer can walk a field, but not every row, every hour. By the time stress is visible to the eye, yield is already lost. That's the gap Agriad closes, with three things working together: <b>a platform</b>, <b>an agent</b>, and <b>real agronomists</b>.</p>
+    <div class="challenge__stats">
+      <div><strong class="count" data-to="40">0</strong><span>% of crop loss is detected too late to act</span></div>
+      <div><strong class="count" data-to="30" data-prefix="$" data-suffix="B">0</strong><span>in fertilizer over-applied every year</span></div>
+    </div>
+  </div>
+  <div class="challenge__media">
+    <div class="challenge__img clip-reveal">
+      <img class="parallax-img" src="assets/img/1761839257870-06874bda71b5-1400.jpg" alt="Farmer checking a tablet at the edge of a field" />
+    </div>
+    <div class="stat-card float-card" id="statCard">
+      <p>Soil moisture · North 40</p>
+      <div class="stat-card__row">
+        <strong><span class="count" data-to="23">0</span>%</strong>
+        <svg viewBox="0 0 120 40" class="spark"><path d="M2 10 L20 14 L36 12 L52 20 L68 18 L84 26 L100 30 L118 34" /></svg>
+      </div>
+      <span class="stat-card__delta">↓ 6% since Tuesday</span>
+      <div class="stat-card__alert"><span class="pulse pulse--amber"></span>Irrigate zone B within 36h</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATFORM BENTO ============ -->
+<section class="platform" id="platform">
+  <div class="platform__glow"></div>
+  <div class="section-head section-head--dark">
+    <p class="eyebrow eyebrow--light">The platform</p>
+    <h2 class="split-lines">One living model of your <em>whole farm.</em></h2>
+    <p class="reveal-up">Six layers, from the soil sensor to the decision. Each one built to plug into what you already run.</p>
+  </div>
+
+  <div class="bento">
+    <div class="brow">
+    <article class="bento__card b1">
+      <p class="mono label">01 · SOURCES</p>
+      <div class="viz viz-sources">
+        <div class="vs-grid">
+          <div class="vs-tile"><i></i><i></i><i class="s"></i><em>Satellite</em></div>
+          <div class="vs-tile"><i></i><i class="s"></i><em>Soil probes</em></div>
+          <div class="vs-tile"><i></i><i></i><em>Weather</em></div>
+          <div class="vs-tile"><i class="s"></i><em>Machinery</em></div>
+          <div class="vs-tile"><i></i><i class="s"></i><em>Drones</em></div>
+        </div>
+      </div>
+      <div class="bento__txt"><h3>Built on everything you already run on</h3><p class="bento__desc">Satellite passes, soil probes, weather stations, machinery logs and drone flights, all in one stream.</p></div>
+      <span class="bento__corners"></span>
+    </article>
+    <article class="bento__card b2">
+      <p class="mono label">02 · CONNECTORS</p>
+      <div class="viz">
+        <svg viewBox="0 0 420 200" class="viz-conn">
+          <g class="vc-lines">
+            <path id="cp1" d="M30 40 C140 40 180 70 290 80" />
+            <path id="cp2" d="M30 80 C140 80 190 88 290 92" />
+            <path id="cp3" d="M30 120 C140 120 190 112 290 108" />
+            <path id="cp4" d="M30 160 C140 160 180 130 290 120" />
+            <path d="M318 100 H395" />
+          </g>
+          <g class="vc-nodes">
+            <circle cx="30" cy="40" r="7"/><circle cx="30" cy="80" r="7"/><circle cx="30" cy="120" r="7"/><circle cx="30" cy="160" r="7"/>
+            <rect x="290" y="56" width="28" height="88" rx="14"/>
+            <circle cx="398" cy="100" r="5" class="vc-out"/>
+          </g>
+          <g class="vc-pulses">
+            <circle r="3"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#cp1"/></animateMotion></circle>
+            <circle r="3"><animateMotion dur="3.1s" begin=".6s" repeatCount="indefinite"><mpath href="#cp2"/></animateMotion></circle>
+            <circle r="3"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#cp3"/></animateMotion></circle>
+            <circle r="3"><animateMotion dur="2.8s" begin=".3s" repeatCount="indefinite"><mpath href="#cp4"/></animateMotion></circle>
+          </g>
+        </svg>
+      </div>
+      <div class="bento__txt"><h3>Read and write, both ways</h3><p class="bento__desc">John Deere, Climate FieldView, Trimble and your ERP. Live, two‑way sync.</p></div>
+      <span class="bento__corners"></span>
+    </article>
+    <article class="bento__card b3">
+      <p class="mono label">03 · FIELD TWIN</p>
+      <div class="viz viz-twin">
+        <div class="twin-stack">
+          <div class="twin-layer tl3"></div>
+          <div class="twin-layer tl2"></div>
+          <div class="twin-layer tl1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="bento__txt"><h3>A living model of every field</h3><p class="bento__desc">Soil, canopy and water layers stacked into one twin that updates every few hours.</p></div>
+      <span class="bento__corners"></span>
+    </article>
+    </div>
+    <div class="brow">
+    <article class="bento__card b4">
+      <p class="mono label">04 · AGRONOMY MODELS</p>
+      <div class="viz viz-orbit">
+        <svg viewBox="0 0 240 120">
+          <ellipse cx="110" cy="60" rx="80" ry="28" class="o1"/>
+          <ellipse cx="128" cy="62" rx="70" ry="24" class="o2"/>
+          <ellipse cx="120" cy="58" rx="54" ry="34" class="o3"/>
+          <circle r="3.5" class="o-dot"><animateMotion dur="5s" repeatCount="indefinite" path="M30 60 a80 28 0 1 0 160 0 a80 28 0 1 0 -160 0"/></circle>
+          <circle r="2.5" class="o-dot o-dot--lime"><animateMotion dur="3.6s" repeatCount="indefinite" path="M66 58 a54 34 0 1 1 108 0 a54 34 0 1 1 -108 0"/></circle>
+        </svg>
+      </div>
+      <div class="bento__txt"><h3>Trained on 12 years of crop outcomes</h3><p class="bento__desc">Region‑tuned models for yield, disease and nutrient demand, checked by agronomists.</p></div>
+      <span class="bento__corners"></span>
+    </article>
+    <article class="bento__card b5">
+      <p class="mono label">05 · AUTOMATIONS</p>
+      <div class="viz viz-stack">
+        <div class="vstk"><span>Open valve B‑3 · 42 min</span></div>
+        <div class="vstk"><span>Order 2.1t urea · Fri</span></div>
+        <div class="vstk"><span>Dispatch drone · Block 7</span></div>
+      </div>
+      <div class="bento__txt"><h3>From insight to action</h3><p class="bento__desc">Approve a recommendation once and the agent books valves, orders and drone runs.</p></div>
+      <span class="bento__corners"></span>
+    </article>
+    <article class="bento__card b6">
+      <p class="mono label">06 · DATA OWNERSHIP</p>
+      <div class="viz viz-lock">
+        <div class="lock-box">
+          <span class="lock-scan"></span>
+          <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+      </div>
+      <div class="bento__txt"><h3>Your data. Your farm. Always.</h3><p class="bento__desc">Encrypted, exportable at any time, and never sold or shared without your say.</p></div>
+      <span class="bento__corners"></span>
+    </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ACCORDION ============ -->
+<section class="products" id="products">
+  <div class="section-head">
+    <p class="eyebrow">Products</p>
+    <h2 class="split-lines">Five tools. <em>One</em> field of view.</h2>
+    <p class="reveal-up">Start with the one that hurts most. Every tool shares the same field twin, so each one makes the others smarter.</p>
+  </div>
+
+  <div class="accordion" id="accordion">
+    <article class="acc is-open" data-i="0">
+      <img src="assets/img/1590682680695-43b964a3ae17-1200.jpg" alt="Hands planting a seedling in dark soil" />
+      <button class="acc__btn" aria-label="Open Soil Intelligence"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="acc__content">
+        <span class="mono acc__num">01</span>
+        <h3>Soil Intelligence</h3>
+        <div class="acc__more"><div><p>Nutrient maps at 3‑metre resolution. Variable‑rate prescriptions that cut fertilizer by up to 22%.</p></div></div>
+      </div>
+      <div class="acc__bar"><i></i></div>
+    </article>
+    <article class="acc" data-i="1">
+      <img src="assets/img/1713952160156-bb59cac789a9-1200.jpg" alt="Drone spraying a field of crops" />
+      <button class="acc__btn" aria-label="Open Crop Health"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="acc__content">
+        <span class="mono acc__num">02</span>
+        <h3>Crop Health</h3>
+        <div class="acc__more"><div><p>Spot disease and pest pressure up to 9 days before it's visible, then send a drone to only the rows that need it.</p></div></div>
+      </div>
+      <div class="acc__bar"><i></i></div>
+    </article>
+    <article class="acc" data-i="2">
+      <img src="assets/img/1738598665698-7fd7af4b5e0c-1200.jpg" alt="Sprinklers watering a corn field" />
+      <button class="acc__btn" aria-label="Open Smart Irrigation"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="acc__content">
+        <span class="mono acc__num">03</span>
+        <h3>Smart Irrigation</h3>
+        <div class="acc__more"><div><p>Water by the root zone, not the calendar. Valves open on forecast, evapotranspiration and soil probes.</p></div></div>
+      </div>
+      <div class="acc__bar"><i></i></div>
+    </article>
+    <article class="acc" data-i="3">
+      <img src="assets/img/1761839257961-4dce65b72d99-1200.jpg" alt="Tractor harvesting crops" />
+      <button class="acc__btn" aria-label="Open Yield Forecast"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="acc__content">
+        <span class="mono acc__num">04</span>
+        <h3>Yield Forecast</h3>
+        <div class="acc__more"><div><p>Know your tonnage weeks out, with 94% accuracy. Lock better contracts and book trucks before the rush.</p></div></div>
+      </div>
+      <div class="acc__bar"><i></i></div>
+    </article>
+    <article class="acc" data-i="4">
+      <img src="assets/img/1791472612461-d8bddeb77b7c-1200.jpg" alt="Dairy farmer walking among cows" />
+      <button class="acc__btn" aria-label="Open Herd and Pasture"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="acc__content">
+        <span class="mono acc__num">05</span>
+        <h3>Herd &amp; Pasture</h3>
+        <div class="acc__more"><div><p>Rotational grazing plans from live biomass maps, plus early alerts on herd health and feed stock.</p></div></div>
+      </div>
+      <div class="acc__bar"><i></i></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ AI AGENT ============ -->
+<section class="agent" id="agent">
+  <div class="agent__left">
+    <p class="eyebrow"><span class="tag"></span>Agriad Agent</p>
+    <h2 class="split-lines">Meet your<br/><em>digital agronomist.</em></h2>
+    <p class="agent__lead reveal-up">Ask it anything in plain words. It reads every layer of your field twin, then plans the work, books it and tells you why.</p>
+    <a href="#cta" class="link-arrow reveal-up"><span>→</span> Talk to the agent</a>
+
+    <div class="agent__features" id="agentFeatures">
+      <button class="af is-active" data-k="0">
+        <h4>Plan the week in one conversation</h4>
+        <p>Go from a single question to a full work plan with irrigation, spraying, crews and machinery scheduled around the forecast.</p>
+        <span class="af__bar"><i></i></span>
+      </button>
+      <button class="af" data-k="1">
+        <h4>Diagnose problems instantly</h4>
+        <p>Snap a photo of a leaf. The agent cross‑checks it with satellite stress maps and nearby outbreaks in seconds.</p>
+        <span class="af__bar"><i></i></span>
+      </button>
+      <button class="af" data-k="2">
+        <h4>Find the most profitable path</h4>
+        <p>Compare input costs, market prices and yield forecasts to decide when to sell and what to plant next.</p>
+        <span class="af__bar"><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="agent__right">
+    <div class="agent__stage" id="agentStage">
+      <div class="agent__field"></div>
+      <div class="chat">
+        <div class="chat__input">
+          <span class="chat__spark">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" fill="currentColor"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="currentColor"/></svg>
+          </span>
+          <span class="chat__text" id="chatText"></span><span class="chat__caret"></span>
+          <button class="chat__send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="chat__pills" id="chatPills"></div>
+        <div class="chat__answer" id="chatAnswer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CROPS CAROUSEL (pinned horizontal) ============ -->
+<section class="crops" id="crops">
+  <div class="crops__pin">
+    <div class="crops__head">
+      <h2 class="split-lines">Grow on<br/>your <em>terms.</em></h2>
+      <p class="reveal-up">From 40‑acre orchards to 40,000‑acre grain operations, Agriad tunes its models to what you grow.</p>
+    </div>
+    <div class="crops__track" id="cropsTrack">
+      <article class="crop"><div class="crop__img"><img src="assets/img/1560493676-04071c5f467b-1000.jpg" alt="Rows of crops at sunset"/></div><div class="crop__txt"><h3>Row Crops</h3><p>Corn, soy and cotton managed zone by zone with variable‑rate everything.</p></div><a href="#cta" class="crop__cta">See it in action</a></article>
+      <article class="crop"><div class="crop__img"><img src="assets/img/1762189493245-e673499defde-1000.jpg" alt="Apple trees heavy with fruit"/></div><div class="crop__txt"><h3>Orchards</h3><p>Tree‑level vigor scoring, frost alerts and harvest‑window timing.</p></div><a href="#cta" class="crop__cta">See it in action</a></article>
+      <article class="crop"><div class="crop__img"><img src="assets/img/1563514227147-6d2ff665a6a0-1000.jpg" alt="Vineyard rows at golden hour"/></div><div class="crop__txt"><h3>Vineyards</h3><p>Block‑by‑block Brix forecasts and mildew pressure, mapped every morning.</p></div><a href="#cta" class="crop__cta">See it in action</a></article>
+      <article class="crop"><div class="crop__img"><img src="assets/img/1524486361537-8ad15938e1a3-1000.jpg" alt="Tomatoes in a glass greenhouse"/></div><div class="crop__txt"><h3>Greenhouses</h3><p>Climate, CO₂ and fertigation tuned automatically for every bay.</p></div><a href="#cta" class="crop__cta">See it in action</a></article>
+      <article class="crop"><div class="crop__img"><img src="assets/img/1560340325-e71cad0e133a-1000.jpg" alt="Ripe wheat field"/></div><div class="crop__txt"><h3>Small Grains</h3><p>Nitrogen timing and lodging risk for wheat, barley and oats.</p></div><a href="#cta" class="crop__cta">See it in action</a></article>
+      <article class="crop"><div class="crop__img"><img src="assets/img/1500595046743-cd271d694d30-1000.jpg" alt="Herd of cows on a green field"/></div><div class="crop__txt"><h3>Dairy &amp; Livestock</h3><p>Pasture biomass, grazing rotations and feed planning in one view.</p></div><a href="#cta" class="crop__cta">See it in action</a></article>
+      <article class="crop"><div class="crop__img"><img src="assets/img/1754106005357-2095d15fb965-1000.jpg" alt="Rows of lettuce"/></div><div class="crop__txt"><h3>Specialty Produce</h3><p>Leafy greens and berries tracked plot by plot, from planting to packhouse.</p></div><a href="#cta" class="crop__cta">See it in action</a></article>
+    </div>
+    <div class="crops__progress"><i id="cropsBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ AGRONOMISTS ============ -->
+<section class="people" id="people">
+  <div class="people__wall" id="peopleWall">
+    <div class="pw-col" data-speed="-60">
+      <img src="assets/img/1617490439585-b855defbe904-300f.jpg" alt=""/>
+      <img src="assets/img/1544005313-94ddf0286df2-300f.jpg" alt=""/>
+      <img src="assets/img/1601921570063-28d2d3bf5b4d-300f.jpg" alt=""/>
+      <img src="assets/img/1612203304476-2ed23c55b5b9-300f.jpg" alt=""/>
+    </div>
+    <div class="pw-col" data-speed="50">
+      <img src="assets/img/1662815020802-2bd475c72d93-300f.jpg" alt=""/>
+      <img src="assets/img/1762438473679-0a6a4de908b3-300f.jpg" alt=""/>
+      <img src="assets/img/1580982325236-11d214b9f279-300f.jpg" alt=""/>
+      <img src="assets/img/1581714161666-dade083654ae-300f.jpg" alt=""/>
+    </div>
+    <div class="pw-col" data-speed="-90">
+      <img src="assets/img/1616235931343-10a92ecaeaf2-300f.jpg" alt=""/>
+      <img src="assets/img/1524550158212-33f2ff985344-300f.jpg" alt=""/>
+      <img src="assets/img/1537721664796-76f77222a5d0-300f.jpg" alt=""/>
+      <img src="assets/img/1791395668492-3c88f6541f8d-300f.jpg" alt=""/>
+    </div>
+    <div class="people__feature" id="peopleFeature">
+      <div class="pf__img"><img id="pfImg" src="assets/img/1599139497043-042b5c90db45-600f.jpg" alt="Agronomist portrait"/></div>
+      <div class="pf__tag"><b id="pfName">Mateo Ferreyra</b><span id="pfRole">Field agronomist · Mendoza, AR</span></div>
+    </div>
+  </div>
+  <div class="people__text">
+    <p class="eyebrow">People, not just pixels</p>
+    <h2 class="split-lines">Software that comes with boots <span class="nowrap">on the ground.</span></h2>
+    <p class="people__lead reveal-up">Every Agriad farm is paired with a certified agronomist who knows your region, your soil and your crops. The agent does the watching. They help you decide.</p>
+    <ul class="people__list">
+      <li class="reveal-up"><span><span class="count" data-to="320">0</span>+ agronomists in 31 countries</span></li>
+      <li class="reveal-up">Seasonal planning sessions included</li>
+      <li class="reveal-up">On‑farm visits within 48 hours</li>
+    </ul>
+    <a href="#cta" class="btn btn--dark magnetic"><span>Meet your agronomist</span></a>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="stories" id="stories">
+  <div class="stories__sky">
+    <span class="blob b-a"></span><span class="blob b-b"></span><span class="blob b-c"></span>
+  </div>
+  <div class="section-head section-head--center">
+    <p class="eyebrow eyebrow--light">Grower stories</p>
+    <h2 class="split-lines">Real farms. <em>Real harvests.</em></h2>
+  </div>
+
+  <div class="tcar" id="tcar">
+    <button class="tthumb tthumb--sm" data-go="-2"><img alt="" /></button>
+    <button class="tthumb" data-go="-1"><img alt="" /></button>
+    <div class="tcard">
+      <div class="tcard__text">
+        <h3 class="tcard__stat" id="tStat">+18% yield</h3>
+        <p class="tcard__sub" id="tSub">on the same acres, first season</p>
+        <blockquote id="tQuote">“We used to find problems at harvest. Now Agriad finds them while we can still fix them.”</blockquote>
+        <div class="tcard__who"><span id="tName">Anna Kessler</span><span id="tRole">Owner, Hollow Creek Dairy · Wisconsin</span></div>
+      </div>
+      <div class="tcard__media">
+        <img id="tImg" src="" alt="" />
+        <span class="tcard__farm" id="tFarm">Hollow Creek</span>
+      </div>
+    </div>
+    <button class="tthumb" data-go="1"><img alt="" /></button>
+    <button class="tthumb tthumb--sm" data-go="2"><img alt="" /></button>
+  </div>
+  <div class="tdots" id="tdots"></div>
+
+  <div class="metrics">
+    <div class="metric"><strong class="metric__num"><span class="metric__hl"><span class="count" data-to="18">0</span><small>%</small></span></strong><p class="metric__label">average yield lift</p></div>
+    <span class="metric__div" aria-hidden="true"></span><div class="metric"><strong class="metric__num"><span class="metric__hl"><span class="count" data-to="31">0</span><small>%</small></span></strong><p class="metric__label">less water used</p></div>
+    <span class="metric__div" aria-hidden="true"></span><div class="metric"><strong class="metric__num"><span class="metric__hl"><span class="count" data-to="9">0</span><small>days</small></span></strong><p class="metric__label">earlier disease detection</p></div>
+    <span class="metric__div" aria-hidden="true"></span><div class="metric"><strong class="metric__num"><span class="metric__hl"><small>$</small><span class="count" data-to="212">0</span><small>k</small></span></strong><p class="metric__label">saved per 1,000 acres</p></div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="cta">
+  <p class="eyebrow eyebrow--light">Start this season</p>
+  <h2 class="cta__title split-lines">Your best harvest<br/>starts <em>today.</em></h2>
+  <p class="reveal-up cta__sub">Book a 30‑minute field walk. We'll build your field twin live, on your own acres.</p>
+  <div class="cta__actions reveal-up">
+    <a href="#" class="btn btn--lime magnetic"><span>Book a field walk</span></a>
+    <a href="#hero" class="btn btn--ghost magnetic"><span>Get a free field report</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 100 120" class="brand__mark" fill="none" stroke="#C6F36B" stroke-width="9" stroke-miterlimit="10" aria-hidden="true">
+      <path d="M24 24 C17 36 14 48 14 60 C14 82 28 102 50 114 C72 102 86 82 86 60 C86 48 83 36 76 24"/>
+      <path d="M50 112 V64 C50 44 35 28 12 23"/>
+      <path d="M50 64 C50 44 65 28 88 23"/>
+      <path d="M50 98 C48 78 36 64 15 58"/>
+      <path d="M50 98 C52 78 64 64 85 58"/>
+      <path d="M35 25 C39 18 44 13 50 9.5 C56 13 61 18 65 25"/>
+    </svg>
+        <span>Agriad</span>
+      </a>
+      <p>The AI agronomist for every acre.</p>
+      <form class="footer__news" onsubmit="event.preventDefault();this.classList.add('is-done')">
+        <input type="email" placeholder="Monthly crop outlook, by email" aria-label="Email" required/>
+        <button type="submit">→</button>
+        <span class="footer__thanks">You're on the list 🌱</span>
+      </form>
+    </div>
+    <div class="footer__cols">
+      <div><h5>Platform</h5><a href="#">Field twin</a><a href="#">Connectors</a><a href="#">Agronomy models</a><a href="#">Automations</a><a href="#">Pricing</a></div>
+      <div><h5>Products</h5><a href="#">Soil Intelligence</a><a href="#">Crop Health</a><a href="#">Smart Irrigation</a><a href="#">Yield Forecast</a><a href="#">Herd &amp; Pasture</a></div>
+      <div><h5>Resources</h5><a href="#">Harvest report</a><a href="#">Field guides</a><a href="#">ROI calculator</a><a href="#">Research</a><a href="#">Support</a></div>
+      <div><h5>Company</h5><a href="#">About</a><a href="#">Agronomists</a><a href="#">Careers</a><a href="#">Trust &amp; data</a><a href="#">Contact</a></div>
+    </div>
+  </div>
+  <div class="footer__word" aria-hidden="true">agriad</div>
+  <div class="footer__bottom">
+    <span>© 2026 Agriad, Inc.</span>
+    <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Data ownership</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="js/main.js?v=28"></script>
+</body>
+</html>
