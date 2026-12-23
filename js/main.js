@@ -278,6 +278,7 @@ let agentK = 0, agentTl, agentBar, agentStarted = false;
 function runAgent(k) {
   agentK = k;
   feats.forEach((f, i) => f.classList.toggle('is-active', i === k));
+  $$('.agent__bg').forEach((b, i) => b.classList.toggle('is-on', i === k));
   agentBar && agentBar.kill();
   $$('.af__bar i').forEach(b => gsap.set(b, { scaleX: 0 }));
   agentTl && agentTl.kill();
